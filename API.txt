@@ -1,0 +1,27 @@
+LIBFRAGLYZE API DOCUMENTATION
+
+NAME
+   libfraglyze - Windows-based NTFS file fragmentation analysis C library.
+
+SYNOPSIS
+   #include "libfraglyze.h"
+
+   FragError frag_analyze_file(const char* utf8_path, FragFileReport* out_report);
+
+DESCRIPTION
+   Analyzes file fragmentation on NTFS volumes. Returns detailed report via out_report function.
+   This function is read-only and safe. Requires no admin privileges for user-owned files.
+
+RETURN VALUE
+   Returns FRAG_OK (0) on success. Non-zero error code on failure.
+
+ERROR CODES
+   FRAG_OK (0)            : Success
+   FRAG_ERR_INVALID_ARG (1)  : NULL or empty path/output pointer
+   FRAG_ERR_PATH_TOO_LONG (2): Path exceeds 260 characters
+   FRAG_ERR_OPEN (3)       : Failed to open file
+   FRAG_ERR_FILE_SIZE (4)   : Failed to query file size
+   FRAG_ERR_IOCTL (5)      : Fragmentation query failed
+   FRAG_ERR_MEMORY (6)      : Out of memory (not currently used)
+
+END OF DOCUMENTATION
